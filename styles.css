@@ -1,24 +1,25 @@
 /* ==========================================================================
    Guilherme Lacerda — Portfólio
-   Paleta: preto tinta · papel quente · vermelho (destaque)
+   Paleta: definida pelas variáveis de :root (grafite e ciano; alternativas em lab/paletas.js, abra com ?lab)
    Seções alternam entre o fundo escuro e um tom elevado (.section--light).
    Tipos: Doto (dot-matrix, títulos) · Silkscreen (rótulos) ·
           Newsreader (texto) · JetBrains Mono (dados)
    ========================================================================== */
 
 :root {
-  --ink: #0c0b0a;
-  --paper: #ece6dc;
+  /* paleta base: troque só estes valores para mudar o site inteiro */
+  --ink: #0b0c0d;      --ink-rgb: 11, 12, 13;      /* fundo */
+  --elev: #17191c;                                   /* fundo das seções alternadas */
+  --paper: #e8eaeb;    --paper-rgb: 232, 234, 235; /* texto */
+  --acc: #4cc9f0;      --acc-rgb: 76, 201, 240;     /* destaque */
 
-  /* tema escuro (padrão) */
+  /* derivados */
   --bg: var(--ink);
-  --panel: #151413;
+  --panel: color-mix(in srgb, var(--ink) 93%, var(--paper));
   --fg: var(--paper);
-  --text: rgba(236, 230, 220, 0.82);
-  --muted: rgba(236, 230, 220, 0.56);
-  --line: rgba(236, 230, 220, 0.13);
-  --acc: #e5534b;
-  --acc-rgb: 229, 83, 75;
+  --text: rgba(var(--paper-rgb), 0.82);
+  --muted: rgba(var(--paper-rgb), 0.56);
+  --line: rgba(var(--paper-rgb), 0.13);
 
   --wrap: 960px;
   --pad: clamp(20px, 4vw, 40px);
@@ -33,8 +34,8 @@
 
 /* tom elevado: um pouco mais claro que o fundo, para alternar seções */
 .section--light {
-  --bg: #1a1816;
-  --panel: #23211e;
+  --bg: var(--elev);
+  --panel: color-mix(in srgb, var(--elev) 93%, var(--paper));
   position: relative;
 }
 /* transição: dithering ordenado (Bayer 4×4) do tom escuro para o elevado */
@@ -44,11 +45,12 @@
   position: absolute; left: 0; right: 0;
   height: 80px;
   pointer-events: none;
-  background-repeat: repeat-x;
-  background-size: 16px 80px;
+  background: var(--ink);
+  -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x;
+  -webkit-mask-size: 16px 80px; mask-size: 16px 80px;
 }
-.section--light::before { top: 0; background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='80' shape-rendering='crispEdges' fill='%230c0b0a'><rect x='0' y='0' width='4' height='4'/><rect x='4' y='0' width='4' height='4'/><rect x='8' y='0' width='4' height='4'/><rect x='12' y='0' width='4' height='4'/><rect x='0' y='4' width='4' height='4'/><rect x='4' y='4' width='4' height='4'/><rect x='8' y='4' width='4' height='4'/><rect x='12' y='4' width='4' height='4'/><rect x='0' y='8' width='4' height='4'/><rect x='4' y='8' width='4' height='4'/><rect x='8' y='8' width='4' height='4'/><rect x='12' y='8' width='4' height='4'/><rect x='4' y='12' width='4' height='4'/><rect x='12' y='12' width='4' height='4'/><rect x='0' y='16' width='4' height='4'/><rect x='4' y='16' width='4' height='4'/><rect x='8' y='16' width='4' height='4'/><rect x='12' y='16' width='4' height='4'/><rect x='4' y='20' width='4' height='4'/><rect x='12' y='20' width='4' height='4'/><rect x='0' y='24' width='4' height='4'/><rect x='8' y='24' width='4' height='4'/><rect x='12' y='24' width='4' height='4'/><rect x='4' y='28' width='4' height='4'/><rect x='12' y='28' width='4' height='4'/><rect x='0' y='32' width='4' height='4'/><rect x='8' y='32' width='4' height='4'/><rect x='4' y='36' width='4' height='4'/><rect x='12' y='36' width='4' height='4'/><rect x='0' y='40' width='4' height='4'/><rect x='8' y='40' width='4' height='4'/><rect x='0' y='48' width='4' height='4'/><rect x='8' y='48' width='4' height='4'/><rect x='8' y='56' width='4' height='4'/><rect x='0' y='64' width='4' height='4'/></svg>"); }
-.section--light::after { bottom: 0; background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='80' shape-rendering='crispEdges' fill='%230c0b0a'><rect x='0' y='76' width='4' height='4'/><rect x='4' y='76' width='4' height='4'/><rect x='8' y='76' width='4' height='4'/><rect x='12' y='76' width='4' height='4'/><rect x='0' y='72' width='4' height='4'/><rect x='4' y='72' width='4' height='4'/><rect x='8' y='72' width='4' height='4'/><rect x='12' y='72' width='4' height='4'/><rect x='0' y='68' width='4' height='4'/><rect x='4' y='68' width='4' height='4'/><rect x='8' y='68' width='4' height='4'/><rect x='12' y='68' width='4' height='4'/><rect x='4' y='64' width='4' height='4'/><rect x='12' y='64' width='4' height='4'/><rect x='0' y='60' width='4' height='4'/><rect x='4' y='60' width='4' height='4'/><rect x='8' y='60' width='4' height='4'/><rect x='12' y='60' width='4' height='4'/><rect x='4' y='56' width='4' height='4'/><rect x='12' y='56' width='4' height='4'/><rect x='0' y='52' width='4' height='4'/><rect x='8' y='52' width='4' height='4'/><rect x='12' y='52' width='4' height='4'/><rect x='4' y='48' width='4' height='4'/><rect x='12' y='48' width='4' height='4'/><rect x='0' y='44' width='4' height='4'/><rect x='8' y='44' width='4' height='4'/><rect x='4' y='40' width='4' height='4'/><rect x='12' y='40' width='4' height='4'/><rect x='0' y='36' width='4' height='4'/><rect x='8' y='36' width='4' height='4'/><rect x='0' y='28' width='4' height='4'/><rect x='8' y='28' width='4' height='4'/><rect x='8' y='20' width='4' height='4'/><rect x='0' y='12' width='4' height='4'/></svg>"); }
+.section--light::before { top: 0; -webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='80' shape-rendering='crispEdges' fill='%23000'><rect x='0' y='0' width='4' height='4'/><rect x='4' y='0' width='4' height='4'/><rect x='8' y='0' width='4' height='4'/><rect x='12' y='0' width='4' height='4'/><rect x='0' y='4' width='4' height='4'/><rect x='4' y='4' width='4' height='4'/><rect x='8' y='4' width='4' height='4'/><rect x='12' y='4' width='4' height='4'/><rect x='0' y='8' width='4' height='4'/><rect x='4' y='8' width='4' height='4'/><rect x='8' y='8' width='4' height='4'/><rect x='12' y='8' width='4' height='4'/><rect x='4' y='12' width='4' height='4'/><rect x='12' y='12' width='4' height='4'/><rect x='0' y='16' width='4' height='4'/><rect x='4' y='16' width='4' height='4'/><rect x='8' y='16' width='4' height='4'/><rect x='12' y='16' width='4' height='4'/><rect x='4' y='20' width='4' height='4'/><rect x='12' y='20' width='4' height='4'/><rect x='0' y='24' width='4' height='4'/><rect x='8' y='24' width='4' height='4'/><rect x='12' y='24' width='4' height='4'/><rect x='4' y='28' width='4' height='4'/><rect x='12' y='28' width='4' height='4'/><rect x='0' y='32' width='4' height='4'/><rect x='8' y='32' width='4' height='4'/><rect x='4' y='36' width='4' height='4'/><rect x='12' y='36' width='4' height='4'/><rect x='0' y='40' width='4' height='4'/><rect x='8' y='40' width='4' height='4'/><rect x='0' y='48' width='4' height='4'/><rect x='8' y='48' width='4' height='4'/><rect x='8' y='56' width='4' height='4'/><rect x='0' y='64' width='4' height='4'/></svg>"); mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='80' shape-rendering='crispEdges' fill='%23000'><rect x='0' y='0' width='4' height='4'/><rect x='4' y='0' width='4' height='4'/><rect x='8' y='0' width='4' height='4'/><rect x='12' y='0' width='4' height='4'/><rect x='0' y='4' width='4' height='4'/><rect x='4' y='4' width='4' height='4'/><rect x='8' y='4' width='4' height='4'/><rect x='12' y='4' width='4' height='4'/><rect x='0' y='8' width='4' height='4'/><rect x='4' y='8' width='4' height='4'/><rect x='8' y='8' width='4' height='4'/><rect x='12' y='8' width='4' height='4'/><rect x='4' y='12' width='4' height='4'/><rect x='12' y='12' width='4' height='4'/><rect x='0' y='16' width='4' height='4'/><rect x='4' y='16' width='4' height='4'/><rect x='8' y='16' width='4' height='4'/><rect x='12' y='16' width='4' height='4'/><rect x='4' y='20' width='4' height='4'/><rect x='12' y='20' width='4' height='4'/><rect x='0' y='24' width='4' height='4'/><rect x='8' y='24' width='4' height='4'/><rect x='12' y='24' width='4' height='4'/><rect x='4' y='28' width='4' height='4'/><rect x='12' y='28' width='4' height='4'/><rect x='0' y='32' width='4' height='4'/><rect x='8' y='32' width='4' height='4'/><rect x='4' y='36' width='4' height='4'/><rect x='12' y='36' width='4' height='4'/><rect x='0' y='40' width='4' height='4'/><rect x='8' y='40' width='4' height='4'/><rect x='0' y='48' width='4' height='4'/><rect x='8' y='48' width='4' height='4'/><rect x='8' y='56' width='4' height='4'/><rect x='0' y='64' width='4' height='4'/></svg>"); }
+.section--light::after { bottom: 0; -webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='80' shape-rendering='crispEdges' fill='%23000'><rect x='0' y='76' width='4' height='4'/><rect x='4' y='76' width='4' height='4'/><rect x='8' y='76' width='4' height='4'/><rect x='12' y='76' width='4' height='4'/><rect x='0' y='72' width='4' height='4'/><rect x='4' y='72' width='4' height='4'/><rect x='8' y='72' width='4' height='4'/><rect x='12' y='72' width='4' height='4'/><rect x='0' y='68' width='4' height='4'/><rect x='4' y='68' width='4' height='4'/><rect x='8' y='68' width='4' height='4'/><rect x='12' y='68' width='4' height='4'/><rect x='4' y='64' width='4' height='4'/><rect x='12' y='64' width='4' height='4'/><rect x='0' y='60' width='4' height='4'/><rect x='4' y='60' width='4' height='4'/><rect x='8' y='60' width='4' height='4'/><rect x='12' y='60' width='4' height='4'/><rect x='4' y='56' width='4' height='4'/><rect x='12' y='56' width='4' height='4'/><rect x='0' y='52' width='4' height='4'/><rect x='8' y='52' width='4' height='4'/><rect x='12' y='52' width='4' height='4'/><rect x='4' y='48' width='4' height='4'/><rect x='12' y='48' width='4' height='4'/><rect x='0' y='44' width='4' height='4'/><rect x='8' y='44' width='4' height='4'/><rect x='4' y='40' width='4' height='4'/><rect x='12' y='40' width='4' height='4'/><rect x='0' y='36' width='4' height='4'/><rect x='8' y='36' width='4' height='4'/><rect x='0' y='28' width='4' height='4'/><rect x='8' y='28' width='4' height='4'/><rect x='8' y='20' width='4' height='4'/><rect x='0' y='12' width='4' height='4'/></svg>"); mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='80' shape-rendering='crispEdges' fill='%23000'><rect x='0' y='76' width='4' height='4'/><rect x='4' y='76' width='4' height='4'/><rect x='8' y='76' width='4' height='4'/><rect x='12' y='76' width='4' height='4'/><rect x='0' y='72' width='4' height='4'/><rect x='4' y='72' width='4' height='4'/><rect x='8' y='72' width='4' height='4'/><rect x='12' y='72' width='4' height='4'/><rect x='0' y='68' width='4' height='4'/><rect x='4' y='68' width='4' height='4'/><rect x='8' y='68' width='4' height='4'/><rect x='12' y='68' width='4' height='4'/><rect x='4' y='64' width='4' height='4'/><rect x='12' y='64' width='4' height='4'/><rect x='0' y='60' width='4' height='4'/><rect x='4' y='60' width='4' height='4'/><rect x='8' y='60' width='4' height='4'/><rect x='12' y='60' width='4' height='4'/><rect x='4' y='56' width='4' height='4'/><rect x='12' y='56' width='4' height='4'/><rect x='0' y='52' width='4' height='4'/><rect x='8' y='52' width='4' height='4'/><rect x='12' y='52' width='4' height='4'/><rect x='4' y='48' width='4' height='4'/><rect x='12' y='48' width='4' height='4'/><rect x='0' y='44' width='4' height='4'/><rect x='8' y='44' width='4' height='4'/><rect x='4' y='40' width='4' height='4'/><rect x='12' y='40' width='4' height='4'/><rect x='0' y='36' width='4' height='4'/><rect x='8' y='36' width='4' height='4'/><rect x='0' y='28' width='4' height='4'/><rect x='8' y='28' width='4' height='4'/><rect x='8' y='20' width='4' height='4'/><rect x='0' y='12' width='4' height='4'/></svg>"); }
 .section--light:last-child::after, .contact::after { display: none; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -84,7 +86,7 @@ strong, b { color: var(--fg); font-weight: 500; }
    ========================================================================== */
 .topbar {
   position: fixed; inset: 0 0 auto 0; z-index: 50;
-  background: rgba(12, 11, 10, .85);
+  background: rgba(var(--ink-rgb), .85);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -188,10 +190,10 @@ strong, b { color: var(--fg); font-weight: 500; }
 .plan__row { display: grid; grid-template-columns: 64px 1fr 72px; gap: 16px; align-items: center; padding-top: 10px; }
 .plan__label { color: var(--muted); }
 .plan__val { text-align: right; color: var(--fg); }
-.plan__track { height: 10px; background: rgba(236, 230, 220, .05); position: relative; }
+.plan__track { height: 10px; background: rgba(var(--paper-rgb), .05); position: relative; }
 .plan__bar { position: absolute; inset: 0 auto 0 0; width: 0; transition: width 2s var(--ease); }
 .plan.is-in .plan__bar { width: var(--w); }
-.plan__bar--slow { background: repeating-linear-gradient(90deg, rgba(236, 230, 220, .28) 0 4px, transparent 4px 7px); }
+.plan__bar--slow { background: repeating-linear-gradient(90deg, rgba(var(--paper-rgb), .28) 0 4px, transparent 4px 7px); }
 .plan__bar--fast { background: var(--acc); min-width: 4px; transition-delay: .5s; }
 
 /* ---------- Projetos ---------- */

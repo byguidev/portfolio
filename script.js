@@ -19,6 +19,16 @@
   const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
   let visible = true;
 
+  // cores do canvas vêm das variáveis CSS (acompanham a paleta ativa)
+  const colors = { acc: "76, 201, 240", paper: "232, 234, 235" };
+  function readColors() {
+    const cs = getComputedStyle(document.documentElement);
+    colors.acc = cs.getPropertyValue("--acc-rgb").trim() || colors.acc;
+    colors.paper = cs.getPropertyValue("--paper-rgb").trim() || colors.paper;
+    if (reduced) draw(0);
+  }
+  document.addEventListener("palettechange", readColors);
+
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = hero.clientWidth; h = hero.clientHeight;
@@ -46,11 +56,11 @@
 
         if (near > 0.02) {
           const s = 1.2 + near * 1.6;
-          ctx.fillStyle = `rgba(229, 83, 75, ${0.12 + near * 0.55})`;
+          ctx.fillStyle = `rgba(${colors.acc}, ${0.12 + near * 0.55})`;
           ctx.fillRect(x - s / 2, y - s / 2, s, s);
         } else {
           const a = 0.04 + Math.pow(wave, 6) * 0.07;
-          ctx.fillStyle = `rgba(238, 232, 223, ${a})`;
+          ctx.fillStyle = `rgba(${colors.paper}, ${a})`;
           ctx.fillRect(x - 0.75, y - 0.75, 1.5, 1.5);
         }
       }
@@ -72,6 +82,7 @@
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(hero);
   window.addEventListener("resize", resize);
   resize();
+  readColors();
   if (!reduced) requestAnimationFrame(loop);
 
   /* ---------- Contadores ---------- */
@@ -122,3 +133,10 @@
   }, { rootMargin: "-45% 0px -50% 0px" });
   ["projetos", "experiencia", "formacao", "stack", "contato"].forEach((id) => spy.observe(document.getElementById(id)));
 })();
+
+/* Bancada de paletas: abra a página com ?lab no fim do endereço */
+if (new URLSearchParams(location.search).has("lab")) {
+  const el = document.createElement("script");
+  el.src = "lab/paletas.js";
+  document.body.appendChild(el);
+}
