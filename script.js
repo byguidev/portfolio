@@ -46,7 +46,7 @@
 
         if (near > 0.02) {
           const s = 1.2 + near * 1.6;
-          ctx.fillStyle = `rgba(217, 165, 86, ${0.1 + near * 0.5})`;
+          ctx.fillStyle = `rgba(229, 83, 75, ${0.12 + near * 0.55})`;
           ctx.fillRect(x - s / 2, y - s / 2, s, s);
         } else {
           const a = 0.04 + Math.pow(wave, 6) * 0.07;
@@ -91,7 +91,7 @@
 
   /* ---------- Revelação ao rolar ---------- */
   const targets = document.querySelectorAll(
-    ".head, .feature, .work, .entry, .skills__row"
+    ".head, .feature, .work, .job, .edu__card, .skills__row"
   );
   targets.forEach((el) => el.classList.add("reveal"));
 
@@ -120,5 +120,5 @@
       links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${e.target.id}`));
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
-  ["projetos", "trajetoria", "stack", "contato"].forEach((id) => spy.observe(document.getElementById(id)));
+  ["projetos", "experiencia", "formacao", "stack", "contato"].forEach((id) => spy.observe(document.getElementById(id)));
 })();

@@ -20,7 +20,8 @@
       <a href="#topo" class="topbar__mark">GLS<span class="acc">.</span></a>
       <nav class="topbar__nav" aria-label="Seções">
         <a href="#projetos">Projetos</a>
-        <a href="#trajetoria">Trajetória</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#formacao">Formação</a>
         <a href="#stack">Stack</a>
         <a href="#contato">Contato</a>
       </nav>
@@ -38,24 +39,21 @@
     <section class="hero" id="topo">
       <canvas class="hero__dots" aria-hidden="true"></canvas>
       <div class="wrap">
-        <p class="px-sm eyebrow">Desenvolvedor backend júnior · Santo Antônio de Jesus, BA</p>
+        <p class="px-sm eyebrow">Santo Antônio de Jesus, BA</p>
 
         <h1 class="hero__name">Guilherme Lacerda<span class="acc cursor">_</span></h1>
 
-        <p class="hero__lede">
-          Escrevo APIs em <em>Java</em> e <em>Spring Boot</em>, modelo dados em <em>PostgreSQL</em>
-          e gosto de olhar o plano de execução até entender por que uma consulta demora.
-        </p>
+        <p class="hero__lede">Desenvolvedor Backend Júnior. <em>Java</em>, <em>Spring Boot</em> e <em>PostgreSQL</em>.</p>
 
         <dl class="hero__facts">
-          <div><dt class="px-sm">Agora</dt><dd>Aprendiz de Sistemas na Natulab</dd></div>
-          <div><dt class="px-sm">Estudo</dt><dd>Análise e Desenvolvimento de Sistemas, IFBA</dd></div>
-          <div><dt class="px-sm">Busco</dt><dd>Vaga de backend júnior</dd></div>
+          <div><dt class="px-sm">Atual</dt><dd>Aprendiz de Sistemas, Natulab</dd></div>
+          <div><dt class="px-sm">Formação</dt><dd>ADS, IFBA (2025–2028)</dd></div>
+          <div><dt class="px-sm">Objetivo</dt><dd>Desenvolvedor Backend Júnior</dd></div>
         </dl>
 
         <div class="hero__cta">
           <a class="btn" href="#projetos">Ver projetos</a>
-          <a class="btn btn--ghost" href="#contato">Entrar em contato</a>
+          <a class="btn btn--ghost" href="#contato">Contato</a>
         </div>
       </div>
     </section>
@@ -65,17 +63,13 @@
       <div class="wrap">
         <header class="head">
           <span class="head__n mono">00</span>
-          <h2 id="destaque-title" class="head__title">Explain analyze</h2>
-          <p class="head__note">O resultado de que mais me orgulho.</p>
+          <h2 id="destaque-title" class="head__title">Otimização de consulta</h2>
         </header>
 
         <div class="feature">
           <div class="feature__text">
-            <p>
-              Em um projeto pessoal, montei uma API REST sobre os dados abertos de CNPJ da Receita Federal.
-              A base carregada tem <strong>74 milhões de registros</strong>. Com índices e análise dos planos de execução,
-              a busca principal caiu de <strong>5&nbsp;segundos</strong> para <strong>60&nbsp;milissegundos</strong>.
-            </p>
+            <p>API REST sobre os dados abertos de CNPJ da Receita Federal, com <strong>74 milhões de registros</strong> no PostgreSQL.</p>
+            <p>Índices e análise de planos de execução reduziram a busca principal de <strong>5&nbsp;s</strong> para <strong>60&nbsp;ms</strong>.</p>
           </div>
 
           <dl class="feature__stats">
@@ -100,12 +94,11 @@
     </section>
 
     <!-- PROJETOS -->
-    <section class="section" id="projetos" aria-labelledby="projetos-title">
+    <section class="section section--light" id="projetos" aria-labelledby="projetos-title">
       <div class="wrap">
         <header class="head">
           <span class="head__n mono">01</span>
           <h2 id="projetos-title" class="head__title">Projetos</h2>
-          <p class="head__note">Dois projetos pessoais e uma ferramenta interna em uso.</p>
         </header>
 
         <ol class="works">
@@ -115,8 +108,8 @@
               <a class="work__link mono" href="https://github.com/byguidev/api-prospeccao-comercial-b2b" target="_blank" rel="noopener">GitHub ↗</a>
             </div>
             <ul class="work__points">
-              <li>API REST que consulta os dados abertos de CNPJ da Receita Federal, com filtros, paginação e exportação em CSV.</li>
-              <li>Scripts em Python que baixam, tratam e carregam 74 milhões de registros no PostgreSQL, com atualização automática.</li>
+              <li>API REST de consulta aos dados abertos de CNPJ da Receita Federal: filtros, paginação e exportação em CSV.</li>
+              <li>Carga em Python de 74 milhões de registros no PostgreSQL, com atualização automática.</li>
               <li>Índices e análise de planos de execução: busca principal de 5&nbsp;s para 60&nbsp;ms.</li>
               <li>Testes automatizados e documentação de requisitos.</li>
             </ul>
@@ -141,10 +134,9 @@
               <span class="work__link mono muted">Uso interno · Natulab</span>
             </div>
             <ul class="work__points">
-              <li>Bloqueia os acessos de um colaborador desligado em 10 sistemas internos.</li>
-              <li>Integra com o Agidesk via API: lê os chamados de desligamento e registra o resultado.</li>
+              <li>Bloqueia os acessos de colaboradores desligados em 10 sistemas internos.</li>
+              <li>Integração com o Agidesk via API: lê os chamados de desligamento e registra o resultado.</li>
               <li>Interface web, execução em lote, testes automatizados e logs de auditoria.</li>
-              <li>Menos trabalho manual e menos risco de acessos esquecidos ativos.</li>
             </ul>
             <ul class="tags mono"><li>Node.js</li><li>Playwright</li><li>API REST</li></ul>
           </li>
@@ -152,61 +144,87 @@
       </div>
     </section>
 
-    <!-- TRAJETÓRIA -->
-    <section class="section" id="trajetoria" aria-labelledby="traj-title">
+    <!-- EXPERIÊNCIA -->
+    <section class="section" id="experiencia" aria-labelledby="exp-title">
       <div class="wrap">
         <header class="head">
           <span class="head__n mono">02</span>
-          <h2 id="traj-title" class="head__title">Trajetória</h2>
-          <p class="head__note">Experiência e formação, da mais recente para a mais antiga.</p>
+          <h2 id="exp-title" class="head__title">Experiência</h2>
         </header>
 
-        <h3 class="sub px-sm">Experiência</h3>
-        <ol class="timeline">
-          <li class="entry entry--now">
-            <span class="entry__date mono">jul 2026 — <span class="acc">atual</span></span>
-            <div>
-              <p class="entry__role">Aprendiz de Sistemas <span class="entry__org">· Natulab</span></p>
-              <p class="entry__desc">Suporte e manutenção de sistemas legados e gestão de acessos. Desenvolvo soluções internas, do levantamento com os usuários até a entrega, e automatizo processos manuais.</p>
+        <ol class="jobs">
+          <li class="job">
+            <div class="job__org">
+              <h3>Natulab</h3>
+              <span class="mono muted">jul 2026 — atual</span>
             </div>
+            <ol class="roles">
+              <li class="role role--now">
+                <p class="role__title">Aprendiz de Sistemas</p>
+                <p class="role__date mono">jul 2026 — <span class="acc">atual</span></p>
+                <ul class="role__points">
+                  <li>Suporte e manutenção de sistemas legados e gestão de acessos.</li>
+                  <li>Desenvolvimento de soluções internas, do levantamento de requisitos à entrega.</li>
+                  <li>Automação de processos manuais com Node.js e Playwright.</li>
+                </ul>
+              </li>
+            </ol>
           </li>
-          <li class="entry">
-            <span class="entry__date mono">jun 2025 — jul 2026</span>
-            <div>
-              <p class="entry__role">Assistente de Garantia da Qualidade <span class="entry__org">· Hospital Incar</span></p>
-              <p class="entry__desc">Gestão documental informatizada de procedimentos segundo a ONA e mapeamento de processos interdepartamentais.</p>
-            </div>
-          </li>
-          <li class="entry">
-            <span class="entry__date mono">fev 2024 — mai 2025</span>
-            <div>
-              <p class="entry__role">Aprendiz de Garantia da Qualidade <span class="entry__org">· Hospital Incar</span></p>
-            </div>
-          </li>
-          <li class="entry">
-            <span class="entry__date mono">jan 2023 — jan 2024</span>
-            <div>
-              <p class="entry__role">Assistente Administrativo <span class="entry__org">· Laboratório Fernando Queiroz</span></p>
-            </div>
-          </li>
-        </ol>
 
-        <h3 class="sub px-sm">Formação</h3>
-        <ol class="timeline">
-          <li class="entry">
-            <span class="entry__date mono">2025 — 2028</span>
-            <div>
-              <p class="entry__role">Análise e Desenvolvimento de Sistemas <span class="entry__org">· IFBA</span></p>
-              <p class="entry__desc">Graduação tecnológica, em andamento.</p>
+          <li class="job">
+            <div class="job__org">
+              <h3>Hospital Incar</h3>
+              <span class="mono muted">fev 2024 — jul 2026</span>
             </div>
-          </li>
-          <li class="entry">
-            <span class="entry__date mono">2022 — 2024</span>
-            <div>
-              <p class="entry__role">Técnico em Recursos Humanos <span class="entry__org">· C.E. Francisco da Conceição Menezes</span></p>
-            </div>
+            <ol class="roles roles--track">
+              <li class="role">
+                <p class="role__title">Assistente de Garantia da Qualidade</p>
+                <p class="role__date mono">jun 2025 — jul 2026</p>
+                <ul class="role__points">
+                  <li>Gestão documental de procedimentos hospitalares segundo a ONA.</li>
+                  <li>Mapeamento de processos interdepartamentais informatizados.</li>
+                </ul>
+              </li>
+              <li class="role__step" aria-label="Progressão de cargo">
+                <span class="px-sm">Progressão</span>
+              </li>
+              <li class="role">
+                <p class="role__title">Aprendiz de Garantia da Qualidade</p>
+                <p class="role__date mono">fev 2024 — mai 2025</p>
+              </li>
+            </ol>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- FORMAÇÃO -->
+    <section class="section section--light" id="formacao" aria-labelledby="form-title">
+      <div class="wrap">
+        <header class="head">
+          <span class="head__n mono">03</span>
+          <h2 id="form-title" class="head__title">Formação</h2>
+        </header>
+
+        <div class="edu">
+          <article class="edu__card">
+            <span class="px-sm acc">Em andamento</span>
+            <h3>Análise e Desenvolvimento de Sistemas</h3>
+            <p>IFBA — Instituto Federal da Bahia</p>
+            <p class="mono muted">mai 2025 — mai 2028</p>
+          </article>
+          <article class="edu__card">
+            <span class="px-sm muted">Concluído</span>
+            <h3>Técnico em Recursos Humanos</h3>
+            <p>C.E. Francisco da Conceição Menezes</p>
+            <p class="mono muted">fev 2022 — dez 2024</p>
+          </article>
+          <article class="edu__card">
+            <span class="px-sm muted">Idioma</span>
+            <h3>Inglês</h3>
+            <p>Intermediário (B2)</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -214,9 +232,9 @@
     <section class="section" id="stack" aria-labelledby="stack-title">
       <div class="wrap">
         <header class="head">
-          <span class="head__n mono">03</span>
+          <span class="head__n mono">04</span>
           <h2 id="stack-title" class="head__title">Stack</h2>
-          <p class="head__note">Em destaque, o que uso no dia a dia.</p>
+          <p class="head__note"><span class="key" aria-hidden="true"></span> principal</p>
         </header>
 
         <dl class="skills">
@@ -225,8 +243,7 @@
           <div class="skills__row"><dt class="px-sm">Dados</dt><dd><b>PostgreSQL</b><span>Modelagem</span><span>Índices</span><span>Otimização de consultas</span></dd></div>
           <div class="skills__row"><dt class="px-sm">Testes e infra</dt><dd><b>JUnit</b><b>Docker</b><b>Git</b><span>Mockito</span><span>Playwright</span><span>Maven</span><span>Linux</span></dd></div>
           <div class="skills__row"><dt class="px-sm">Práticas</dt><dd><span>POO</span><span>SOLID</span><span>Clean Code</span><span>Arquitetura em camadas</span></dd></div>
-          <div class="skills__row"><dt class="px-sm">Estudando</dt><dd><span>LLMs via API</span><span>RAG</span><span>Busca semântica</span><span>Agentes para depuração e testes</span></dd></div>
-          <div class="skills__row"><dt class="px-sm">Idioma</dt><dd><span>Inglês intermediário (B2)</span></dd></div>
+          <div class="skills__row"><dt class="px-sm">IA</dt><dd><span>Integração de LLMs via API</span><span>RAG</span><span>Busca semântica</span><span>Agentes para depuração e testes</span></dd></div>
         </dl>
       </div>
     </section>
@@ -234,12 +251,11 @@
   </main>
 
   <!-- CONTATO -->
-  <footer class="section contact" id="contato">
+  <footer class="section section--light contact" id="contato">
     <div class="wrap">
       <header class="head">
-        <span class="head__n mono">04</span>
+        <span class="head__n mono">05</span>
         <h2 class="head__title">Contato</h2>
-        <p class="head__note">Estou aberto a vagas e conversas sobre backend.</p>
       </header>
 
       <a class="contact__mail" href="mailto:gui.lacerda.dev@gmail.com">gui.lacerda.dev@gmail.com</a>
@@ -249,7 +265,7 @@
         <li><a href="https://www.linkedin.com/in/guilherme-lacerda-santos-0b310b410" target="_blank" rel="noopener"><span class="px-sm muted">LinkedIn</span> guilherme-lacerda-santos ↗</a></li>
       </ul>
 
-      <p class="contact__foot mono muted">© 2026 Guilherme Lacerda Santos · Santo Antônio de Jesus, Bahia</p>
+      <p class="contact__foot mono muted">© 2026 Guilherme Lacerda Santos</p>
     </div>
   </footer>
 
