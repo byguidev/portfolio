@@ -6,12 +6,12 @@
 (() => {
   const PALETAS = [
     {
-      id: "grafite", nome: "Grafite e ciano", nota: "Atual. Neutro frio com ciano. Visual técnico, de painel de monitoramento.",
-      ink: "#0b0c0d", elev: "#17191c", paper: "#e8eaeb", acc: "#4cc9f0",
+      id: "brasa", nome: "Brasa", nota: "Atual. Carvão quente com vermelho suave.",
+      ink: "#0c0b0a", elev: "#1a1816", paper: "#ece6dc", acc: "#e5534b",
     },
     {
-      id: "brasa", nome: "Brasa", nota: "Carvão quente com vermelho suave.",
-      ink: "#0c0b0a", elev: "#1a1816", paper: "#ece6dc", acc: "#e5534b",
+      id: "grafite", nome: "Grafite e ciano", nota: "Neutro frio com ciano. Visual técnico, de painel de monitoramento.",
+      ink: "#0b0c0d", elev: "#17191c", paper: "#e8eaeb", acc: "#4cc9f0",
     },
     {
       id: "vinho", nome: "Vinho", nota: "Fundo levemente avermelhado, destaque rosa-vinho. Mais sóbrio.",

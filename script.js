@@ -20,7 +20,7 @@
   let visible = true;
 
   // cores do canvas vêm das variáveis CSS (acompanham a paleta ativa)
-  const colors = { acc: "76, 201, 240", paper: "232, 234, 235" };
+  const colors = { acc: "229, 83, 75", paper: "236, 230, 220" };
   function readColors() {
     const cs = getComputedStyle(document.documentElement);
     colors.acc = cs.getPropertyValue("--acc-rgb").trim() || colors.acc;

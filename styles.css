@@ -1,6 +1,6 @@
 /* ==========================================================================
    Guilherme Lacerda — Portfólio
-   Paleta: definida pelas variáveis de :root (grafite e ciano; alternativas em lab/paletas.js, abra com ?lab)
+   Paleta: definida pelas variáveis de :root (brasa; alternativas em lab/paletas.js, abra com ?lab)
    Seções alternam entre o fundo escuro e um tom elevado (.section--light).
    Tipos: Doto (dot-matrix, títulos) · Silkscreen (rótulos) ·
           Newsreader (texto) · JetBrains Mono (dados)
@@ -8,10 +8,10 @@
 
 :root {
   /* paleta base: troque só estes valores para mudar o site inteiro */
-  --ink: #0b0c0d;      --ink-rgb: 11, 12, 13;      /* fundo */
-  --elev: #17191c;                                   /* fundo das seções alternadas */
-  --paper: #e8eaeb;    --paper-rgb: 232, 234, 235; /* texto */
-  --acc: #4cc9f0;      --acc-rgb: 76, 201, 240;     /* destaque */
+  --ink: #0c0b0a;      --ink-rgb: 12, 11, 10;      /* fundo */
+  --elev: #1a1816;                                   /* fundo das seções alternadas */
+  --paper: #ece6dc;    --paper-rgb: 236, 230, 220; /* texto */
+  --acc: #e5534b;      --acc-rgb: 229, 83, 75;     /* destaque */
 
   /* derivados */
   --bg: var(--ink);
