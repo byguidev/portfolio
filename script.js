@@ -85,24 +85,9 @@
   readColors();
   if (!reduced) requestAnimationFrame(loop);
 
-  /* ---------- Contadores ---------- */
-  const nf = new Intl.NumberFormat("pt-BR");
-  function count(el) {
-    const end = Number(el.dataset.count);
-    if (reduced) { el.textContent = nf.format(end); return; }
-    const dur = 1800, start = performance.now();
-    const step = (now) => {
-      const p = Math.min((now - start) / dur, 1);
-      const eased = 1 - Math.pow(1 - p, 4);
-      el.textContent = nf.format(Math.round(end * eased));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-
   /* ---------- Revelação ao rolar ---------- */
   const targets = document.querySelectorAll(
-    ".head, .feature, .work, .job, .edu__card, .skills__row"
+    ".head, .work, .job, .edu__card, .skills__row"
   );
   targets.forEach((el) => el.classList.add("reveal"));
 
@@ -110,7 +95,6 @@
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       e.target.classList.add("is-in");
-      e.target.querySelectorAll("[data-count]").forEach(count);
       io.unobserve(e.target);
     });
   }, { threshold: 0.2 });
@@ -121,7 +105,6 @@
     el.style.transitionDelay = `${Math.min(sibs.indexOf(el), 6) * 70}ms`;
     io.observe(el);
   });
-  io.observe(document.querySelector(".plan"));
 
   /* ---------- Link ativo na barra ---------- */
   const links = [...document.querySelectorAll(".topbar__nav a")];
